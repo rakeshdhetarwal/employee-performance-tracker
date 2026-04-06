@@ -2,8 +2,8 @@ package com.example.smartemployee_tracker.ui.screens.employee
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,7 +14,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-// ✅ SIRF YE WALA SCREEN IMPORT HONA CHAHIYE
+
+// ✅ IMPORT CHECK
 import com.example.smartemployee_tracker.ui.navigation.Screen
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -22,11 +23,11 @@ import com.example.smartemployee_tracker.ui.navigation.Screen
 fun EmployeeMainContainer(onLogout: () -> Unit) {
     val navController = rememberNavController()
 
-    // Bottom Navigation Items list
+    // 1. Yahan naam update kar diye hain aapki Screen.kt ke hisab se
     val items = listOf(
-        Triple("Home", Screen.Dashboard.route, Icons.Default.Dashboard),
-        Triple("Tasks", Screen.MyTasks.route, Icons.Default.List),
-        Triple("Profile", Screen.Profile.route, Icons.Default.Person)
+        Triple("Home", Screen.EmployeeDashboard.route, Icons.Default.Dashboard),
+        Triple("Tasks", Screen.MyTasks.route, Icons.AutoMirrored.Filled.List),
+        Triple("Profile", Screen.EmpProfile.route, Icons.Default.Person)
     )
 
     Scaffold(
@@ -53,30 +54,26 @@ fun EmployeeMainContainer(onLogout: () -> Unit) {
                                     restoreState = true
                                 }
                             }
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            unselectedIconColor = Color.Gray,
-                            unselectedTextColor = Color.Gray
-                        )
+                        }
                     )
                 }
             }
         }
     ) { innerPadding ->
+        // 2. NavHost mein bhi naam sahi kar diye hain
         NavHost(
             navController = navController,
-            startDestination = Screen.Dashboard.route,
+            startDestination = Screen.EmployeeDashboard.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screen.Dashboard.route) {
+            composable(Screen.EmployeeDashboard.route) {
                 EmployeeDashboardScreen(onLogout = onLogout)
             }
             composable(Screen.MyTasks.route) {
                 MyTasksScreen()
             }
-            composable(Screen.Profile.route) {
+            composable(Screen.EmpProfile.route) {
+                // ✅ Check karna ki aapki Profile file ka naam kya hai (EmployeeProfileScreen ya ProfileScreen)
                 ProfileScreen(onLogout = onLogout)
             }
         }
